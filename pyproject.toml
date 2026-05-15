@@ -1,0 +1,35 @@
+[project]
+name = "ai"
+version = "0.1.0"
+description = "A tiny uv-based PyTorch CUDA CNN smoke-test project."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.0.1",
+    "nbclient>=0.10.2",
+    "nbformat>=5.10.4",
+    "torch==2.12.0+cu130",
+    "torchaudio==2.11.0+cu130",
+    "torchvision==0.27.0+cu130",
+]
+
+[project.scripts]
+ai-cnn-check = "ai_cnn.train:main"
+
+[build-system]
+requires = ["setuptools>=80.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchaudio = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+

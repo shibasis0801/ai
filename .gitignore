@@ -6,4 +6,23 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 *.executed.ipynb
+.idea/
 
+# C++ build outputs.
+build/
+*.obj
+*.lib
+*.exp
+src/**/_native_cache/
+src/**/_*.pyd
+src/**/_*.so
+src/**/_*.dylib
+
+# Local study artifacts that tend to get large or noisy.
+data/
+outputs/
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
